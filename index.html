@@ -1,94 +1,649 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Semana 2 - mi pagina web</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Ven y Aprendamos Juntos | Jimena Bustos</title>
+    <!-- Fuente y estilos base -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #FFF9F0;
+            color: #1E2F2F;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* COLORES LLAMATIVOS Y VIVOS */
+        .navbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+            border-bottom: 4px solid #FFB347;
+            background: linear-gradient(135deg, #FFE8C5, #FFF1D6);
+            border-radius: 0 0 40px 40px;
+            margin-bottom: 0.5rem;
+        }
+
+        .new-logo {
+            width: 65px;
+            height: 65px;
+            background: radial-gradient(circle at 30% 20%, #FF8C42, #FF5E00);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 18px #ffb34770;
+            animation: pulseGlow 2s infinite;
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 #FFB347AA; }
+            70% { box-shadow: 0 0 0 12px #FFB34722; }
+            100% { box-shadow: 0 0 0 0 #FFB34700; }
+        }
+
+        .new-logo i {
+            font-size: 2.3rem;
+            color: white;
+            text-shadow: 2px 2px 0 #C13B00;
+        }
+
+        .logo-text h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(120deg, #D6410C, #F4A261, #2A9D8F);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        .nav-links a {
+            font-weight: 700;
+            color: #BC3900;
+            background: #FFE1B9;
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            background: #FF9F4A;
+            color: white;
+            transform: scale(1.02);
+        }
+
+        /* Hero vivo */
+        .hero {
+            background: linear-gradient(120deg, #FDEFD4, #FFE0B5);
+            border-radius: 60px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .btn-primary {
+            background: #FF6F3C;
+            color: white;
+            border: none;
+            box-shadow: 0 8px 16px #FF6F3C60;
+        }
+
+        .btn-primary:hover {
+            background: #E6551E;
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            border: 2px solid #FF6F3C;
+            background: #FFF3E6;
+            color: #DD5A24;
+        }
+
+        /* secciones */
+        .section {
+            padding: 3rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #F4A261, #E76F51);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 2rem;
+        }
+
+        .section-title:after {
+            background: #F4A261;
+            height: 5px;
+            width: 100px;
+        }
+
+        /* VIDEOS */
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .video-card {
+            background: #FFFFFFE6;
+            border-radius: 36px;
+            overflow: hidden;
+            border: 2px solid #FFC48A;
+            transition: all 0.3s;
+            box-shadow: 0 15px 25px -12px rgba(0,0,0,0.2);
+        }
+
+        .video-card:hover {
+            transform: translateY(-8px);
+            border-color: #FF7B2C;
+        }
+
+        /* COMENTARIOS Y AVANCES - SECCIÓN VIVA */
+        .comentarios-section {
+            background: linear-gradient(145deg, #FFF2E0, #FFE6CF);
+            border-radius: 64px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 20px 30px -10px #E9C891;
+        }
+
+        .comentarios-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+            margin-top: 2rem;
+        }
+
+        .comentario-card {
+            background: white;
+            border-radius: 40px;
+            padding: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: flex-start;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+            border-left: 12px solid #FF9460;
+            transition: 0.2s;
+        }
+
+        .avatar {
+            background: #FFB347;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .contenido-comentario {
+            flex: 1;
+        }
+
+        .nombre-user {
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: #B64926;
+        }
+
+        .fecha {
+            font-size: 0.7rem;
+            color: #B97F44;
+            margin-left: 0.8rem;
+        }
+
+        .texto-comentario {
+            margin-top: 0.5rem;
+            font-size: 1rem;
+            line-height: 1.4;
+            color: #2C3E2B;
+        }
+
+        .avance-badge {
+            background: #F9D56E;
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-top: 0.7rem;
+            color: #8A3F00;
+        }
+
+        .form-comentario {
+            background: #FFF6E8;
+            border-radius: 48px;
+            padding: 1.8rem;
+            margin-top: 2rem;
+            border: 2px dashed #FFB86C;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-row input, .form-row textarea, .form-row select {
+            flex: 1;
+            padding: 0.9rem;
+            border-radius: 60px;
+            border: 1px solid #FFCD94;
+            font-family: inherit;
+            background: white;
+        }
+
+        .form-row textarea {
+            border-radius: 28px;
+            resize: vertical;
+        }
+
+        .btn-enviar-comentario {
+            background: #FF7A36;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 60px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        /* Perfil Jimena */
+        .perfil-jimena {
+            background: radial-gradient(circle at 10% 30%, #FFD966, #FFB347);
+            border-radius: 48px;
+            padding: 1.8rem;
+            margin: 1.5rem 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            color: #2E241F;
+        }
+
+        .info-contacto {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .info-contacto a {
+            background: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #B94B0C;
+            transition: 0.2s;
+        }
+
+        .info-contacto a:hover {
+            background: #FFE1B0;
+            transform: scale(1.02);
+        }
+
+        footer {
+            background: #2D3E2B;
+            color: #FFE2BC;
+            border-radius: 48px 48px 0 0;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 780px) {
+            .navbar, .perfil-jimena {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            .comentario-card {
+                flex-direction: column;
+            }
+        }
+    </style>
 </head>
-
 <body>
-    <header id="mobile-app">
-        <h1 class="estiloTitulo">aprendiendo programacion web</h1>
-        <h2 style="color:pink; font-size:48px;">estudia conmigo</h2>
-        <nav>
-            <ul>
-                <li><a href="https://www.santotomas.cl/">Inicio</a></li>
-                <li><a href="#">Servicios</a></li>
-                <li><a href="#">horario</a></li>
-                <li><a href="#">conocenos</a></li>
-                <li><a href="#">nueva version mobile</a></li>
-            </ul>
-        </nav>
-    </header>
 
-    <img src="imagen.jpg" alt="Imagen descriptiva">
-
-    <main class="contenedor-principal"> 
-        <section id="hero">
-            <h2>Innovación para el mundo real</h2>
-            <p>Usamos estándares W3C para crear el futuro.</p>
-        </section>
-        <section class="ceniza">
-            <h2>te enseñamos a ser mejor programador</h2>
-            <p>ven y aprende con nosotros.</p>
-        </section>
-
-         <section class="porotita">
-            <h2>tu futuro te espera</h2>
-            <p> convenios accesibles y adaptables.</p>
-        </section>
-
-        <section>
-            <h3>Nuestros Servicios</h3>
-        </section>
+<div class="container">
+    <!-- HEADER con nombre y logo llamativo -->
+    <nav class="navbar">
+        <div class="logo-area">
+            <div class="new-logo">
+                <i class="fas fa-chalkboard-user"></i>
             </div>
-            
-
-
-        <form action="">
-            <div class="rosita">
-                <label for="nombre">Nombre:</label>
-                <input type="text" name="nombre" placeholder="Ingrese su nombre" pattern=".{2,24}" required>
+            <div class="logo-text">
+                <h1>Ven y Aprendamos Juntos</h1>
+                <p style="color:#C85C17; font-weight:600;">Alfabetización digital + comunidad</p>
             </div>
-             
+        </div>
+        <ul class="nav-links">
+            <li><a href="#inicio"><i class="fas fa-home"></i> Inicio</a></li>
+            <li><a href="#videos"><i class="fas fa-video"></i> Videos</a></li>
+            <li><a href="#comunidad"><i class="fas fa-comments"></i> Comentarios</a></li>
+            <li><a href="#curso"><i class="fas fa-laptop"></i> Inscribirme</a></li>
+        </ul>
+    </nav>
 
-           <div class="rosita">
-                <label for="apellido">Apellido:</label>
-                <input type="text" name="apellido" placeholder="Ingrese su apellido" pattern=".{2,24}" required>
+    <!-- Perfil JIMENA BUSTOS con Instagram y teléfono -->
+    <div class="perfil-jimena">
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <i class="fas fa-crown" style="font-size: 2.2rem; background: white; border-radius: 50%; padding: 10px; color:#E85D04;"></i>
+            <div>
+                <h3 style="font-weight: 800;">✨ Jimena Bustos ✨</h3>
+                <p>Fundadora & facilitadora · "Juntos aprendemos más"</p>
             </div>
+        </div>
+        <div class="info-contacto">
+            <a href="https://instagram.com/jimenabustos_digital" target="_blank"><i class="fab fa-instagram"></i> @jimenabustos_digital</a>
+            <a href="tel:+56985995193"><i class="fas fa-phone-alt"></i> +569 8599 5193</a>
+        </div>
+    </div>
 
-            <div class="rosita">
-                <label for="telefono">Telefono:</label>
-                <input type="tel" name="telefono" placeholder="Ingrese su telefono" pattern=".{2,24}" required>
+    <!-- HERO -->
+    <section id="inicio">
+        <div class="hero">
+            <div class="hero-content" style="text-align: center;">
+                <h2 style="font-size: 2.5rem; color:#BD4A0C;">🚀 Aprende, comenta y comparte tu avance</h2>
+                <p style="font-size: 1.2rem; margin: 1rem 0;">Conectamos personas de todas las edades para dominar el mundo digital. ¡Deja tu comentario, muestra tu progreso y se parte de esta comunidad vibrante!</p>
+                <div class="btn-group" style="justify-content: center;">
+                    <a href="#comunidad" class="btn btn-primary"><i class="fas fa-comment-dots"></i> Comparte tu avance</a>
+                    <a href="#curso" class="btn btn-outline"><i class="fas fa-graduation-cap"></i> Inscribirme ahora</a>
+                </div>
             </div>
+        </div>
+    </section>
 
-            <div class="rosita">
-                <label for="email">email:</label>
-                <input type="email" name="email" placeholder="Ingrese su email" pattern=".{2,24}" required>
+    <!-- SECCIÓN VIDEOS (ventanas informativas) -->
+    <section id="videos" class="section">
+        <h2 class="section-title">📺 Contenido visual para aprender</h2>
+        <div class="videos-grid">
+            <div class="video-card">
+                <div class="video-wrapper" style="position: relative; padding-bottom: 56.25%;">
+                    <iframe style="position: absolute; width:100%; height:100%;" src="https://www.youtube.com/embed/TP0xB5S4Lz0?rel=0" title="Alfabetización Digital" allowfullscreen></iframe>
+                </div>
+                <div class="video-info"><h3>📖 ¿Qué es la alfabetización digital?</h3><p>Primeros pasos para perder el miedo a la tecnología.</p></div>
             </div>
-
-            <div class="button">
-                <input type="button" value="ingresar">
+            <div class="video-card">
+                <div class="video-wrapper" style="position: relative; padding-bottom: 56.25%;">
+                    <iframe style="position: absolute; width:100%; height:100%;" src="https://www.youtube.com/embed/aT7yTsbkifM?rel=0" title="Seguridad en línea" allowfullscreen></iframe>
+                </div>
+                <div class="video-info"><h3>🛡️ Navegación segura</h3><p>Protege tus datos y evita fraudes.</p></div>
             </div>
-        </form>
-    </main>
+            <div class="video-card">
+                <div class="video-wrapper" style="position: relative; padding-bottom: 56.25%;">
+                    <iframe style="position: absolute; width:100%; height:100%;" src="https://www.youtube.com/embed/onO8y8M6xEY?rel=0" title="Herramientas digitales" allowfullscreen></iframe>
+                </div>
+                <div class="video-info"><h3>💻 Ofimática y apps gratis</h3><p>Google Drive, Canva y más.</p></div>
+            </div>
+        </div>
+    </section>
 
-    <aside>
-        <h4>Noticias Recientes</h4>
-        <p> ¡Lanzamos nuestro nuevo Kit de Arquitectura!</p>
-    </aside>
+    <!-- SECCIÓN DE COMENTARIOS Y AVANCES (llamativa e interactiva) -->
+    <section id="comunidad" class="comentarios-section">
+        <h2 class="section-title" style="color:#D9531E;">🗣️ ¡La comunidad opina! Comparte tu avance</h2>
+        <p style="text-align: center; margin-bottom: 1rem; font-weight: 500;">Aquí las personas dejan sus comentarios y cuentan lo que han aprendido. ¡Inspírate y participa!</p>
+        
+        <div id="listaComentarios" class="comentarios-grid">
+            <!-- Comentarios precargados como ejemplos vivos -->
+            <div class="comentario-card">
+                <div class="avatar"><i class="fas fa-user-check"></i></div>
+                <div class="contenido-comentario">
+                    <span class="nombre-user">María Rodríguez</span><span class="fecha">hace 2 días</span>
+                    <div class="texto-comentario">✨ ¡Aprendí a usar videollamadas y pude ver a mis nietos! Estoy muy feliz. El curso es maravilloso, gracias Jimena.</div>
+                    <div class="avance-badge"><i class="fas fa-chart-line"></i> Avance: Ya sé usar Zoom y WhatsApp video</div>
+                </div>
+            </div>
+            <div class="comentario-card">
+                <div class="avatar"><i class="fas fa-laptop-code"></i></div>
+                <div class="contenido-comentario">
+                    <span class="nombre-user">Carlos Méndez</span><span class="fecha">hace 5 días</span>
+                    <div class="texto-comentario">🔥 Instalé mi primer correo electrónico y envié mi CV digital. NUNCA pensé que podría lograrlo. ¡Vamos por más!</div>
+                    <div class="avance-badge"><i class="fas fa-check-circle"></i> Avance: Correo electrónico + búsqueda de empleo</div>
+                </div>
+            </div>
+            <div class="comentario-card">
+                <div class="avatar"><i class="fas fa-smile"></i></div>
+                <div class="contenido-comentario">
+                    <span class="nombre-user">Lucía Huerta</span><span class="fecha">ayer</span>
+                    <div class="texto-comentario">Aprendí a usar redes sociales de forma segura y ahora tengo emprendimiento digital. Gracias comunidad "Ven y Aprendamos Juntos".</div>
+                    <div class="avance-badge"><i class="fas fa-rocket"></i> Avance: Instagram para negocio + tips seguridad</div>
+                </div>
+            </div>
+        </div>
 
-    <h2 style="color:pink;">Nuestras redes sociales</h2>
-    <a href="https://www.instagram.com/">Instagram</a>
-    <a href="https://www.facebook.com/">facebook</a>
-    <a href="https://x.com/">twitter</a>
-    <a href="https://www.whatsapp.com/"> whatsapp </a>
+        <!-- Formulario para dejar comentario y avance -->
+        <div class="form-comentario">
+            <h3><i class="fas fa-pen-fancy"></i> ¡Cuéntanos tu experiencia o avance!</h3>
+            <form id="formPublicarComentario">
+                <div class="form-row">
+                    <input type="text" id="nombreComentario" placeholder="Tu nombre *" required>
+                    <input type="text" id="avanceInput" placeholder="¿Qué has aprendido? (Ej: usar drive, videollamadas)">
+                </div>
+                <div class="form-row">
+                    <textarea rows="2" id="mensajeComentario" placeholder="Escribe tu comentario o historia de avance... *" required></textarea>
+                </div>
+                <div class="form-row">
+                    <select id="nivelAvanceSelect">
+                        <option value="Principiante">🌱 Principiante - Comenzando</option>
+                        <option value="Intermedio">📘 Intermedio - Aprendiendo activamente</option>
+                        <option value="Avanzado">🚀 Avanzado - Ya domino herramientas</option>
+                    </select>
+                    <button type="submit" class="btn-enviar-comentario"><i class="fas fa-share-alt"></i> Publicar mi avance</button>
+                </div>
+                <div id="feedbackComentario" style="margin-top: 12px; font-size:0.85rem;"></div>
+            </form>
+        </div>
+    </section>
 
-    <footer>
-        <p>&copy; 2026 - Programación Web IP-CFT Santo Tomás </p>
-    </footer>
+    <!-- CURSO + INSCRIPCIÓN (con formulario original) -->
+    <section id="curso" class="section">
+        <h2 class="section-title">🎓 Curso de Alfabetización Digital</h2>
+        <div class="course-row" style="display: flex; flex-wrap: wrap; gap:2rem; background: #FFF1E0; border-radius: 56px; padding: 2rem;">
+            <div class="course-info" style="flex:1.2">
+                <h3 style="color:#E85D04;"><i class="fas fa-chalkboard-user"></i> Aprendizaje garantizado</h3>
+                <ul style="margin: 1rem 0;">
+                    <li><i class="fas fa-check-circle" style="color:#F39C12;"></i> Módulos desde cero: celular, computador, internet</li>
+                    <li><i class="fas fa-check-circle" style="color:#F39C12;"></i> Clases en vivo + material descargable</li>
+                    <li><i class="fas fa-check-circle" style="color:#F39C12;"></i> Certificado digital de participación</li>
+                    <li><i class="fas fa-check-circle" style="color:#F39C12;"></i> Acompañamiento por WhatsApp (+56985995193)</li>
+                </ul>
+                <p><strong>⭐ Inicio: 12 de junio 2026 | GRATUITO con cupos limitados</strong></p>
+            </div>
+            <div class="inscription-form" style="flex:1; background: white; border-radius: 44px; padding: 1.8rem; box-shadow: 0 20px 20px rgba(0,0,0,0.1);">
+                <h3><i class="fas fa-user-plus"></i> Inscríbete aquí</h3>
+                <form id="registroCurso">
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label>Nombre completo *</label>
+                        <input type="text" id="regNombre" required placeholder="Ej: Jimena Bustos">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label>Correo electrónico *</label>
+                        <input type="email" id="regEmail" required placeholder="tucorreo@ejemplo.com">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label>Teléfono (opcional)</label>
+                        <input type="tel" id="regTelefono" placeholder="+569 ...">
+                    </div>
+                    <button type="submit" class="btn-form" style="background:#FF6F3C; width:100%; padding:12px; border-radius:40px; font-weight:bold;">¡Quiero aprender!</button>
+                    <div id="formFeedbackCurso" style="margin-top: 12px; text-align:center;"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+</div>
+
+<footer>
+    <div class="container" style="text-align:center;">
+        <p><i class="fas fa-heart" style="color:#FFBF69;"></i> "Ven y Aprendamos Juntos" - Comunidad de Alfabetización Digital</p>
+        <p>Jimena Bustos | <i class="fab fa-instagram"></i> @jimenabustos_digital | 📞 +56985995193</p>
+        <p style="margin-top: 1rem;">© 2026 - Todos unidos por la tecnología inclusiva</p>
+    </div>
+</footer>
+
+<script>
+    // 1. Sistema de comentarios y avances (almacenamiento local + dinámico)
+    const listaDiv = document.getElementById('listaComentarios');
+    const formComentario = document.getElementById('formPublicarComentario');
+    const feedbackCom = document.getElementById('feedbackComentario');
+
+    // Cargar comentarios desde localStorage si existen
+    let comentariosArray = [];
+
+    function guardarComentariosEnStorage() {
+        localStorage.setItem('comentariosVA', JSON.stringify(comentariosArray));
+    }
+
+    function cargarComentariosStorage() {
+        const stored = localStorage.getItem('comentariosVA');
+        if(stored) {
+            comentariosArray = JSON.parse(stored);
+        } else {
+            // Comentarios por defecto ya mostrados en HTML se mantienen, pero para no duplicar los agregamos internamente
+            // Para sincronizar, si no hay datos, dejamos los que ya están en el DOM como base.
+            // Pero mejor convertimos los actuales del DOM a array inicial para mantener consistencia.
+            const existingCards = document.querySelectorAll('.comentario-card');
+            if(existingCards.length > 0 && (!stored || JSON.parse(stored).length === 0)) {
+                // extraer info de las tarjetas iniciales del HTML para mantenerlos en memoria
+                comentariosArray = [];
+                existingCards.forEach(card => {
+                    const nombreElem = card.querySelector('.nombre-user');
+                    const textoElem = card.querySelector('.texto-comentario');
+                    const avanceSpan = card.querySelector('.avance-badge');
+                    let nombre = nombreElem ? nombreElem.innerText.split('·')[0].trim() : "Anónimo";
+                    let texto = textoElem ? textoElem.innerText : "";
+                    let avanceTexto = avanceSpan ? avanceSpan.innerText.replace("Avance:", "").trim() : "Sin detalle";
+                    comentariosArray.push({ nombre, texto, avance: avanceTexto, fecha: new Date().toLocaleDateString() });
+                });
+                guardarComentariosEnStorage();
+            } else if(stored) {
+                comentariosArray = JSON.parse(stored);
+            } else {
+                comentariosArray = [
+                    { nombre: "María Rodríguez", texto: "✨ ¡Aprendí a usar videollamadas y pude ver a mis nietos! Estoy muy feliz. El curso es maravilloso, gracias Jimena.", avance: "Ya sé usar Zoom y WhatsApp video", fecha: "hace 2 días" },
+                    { nombre: "Carlos Méndez", texto: "🔥 Instalé mi primer correo electrónico y envié mi CV digital. NUNCA pensé que podría lograrlo.", avance: "Correo electrónico + búsqueda de empleo", fecha: "hace 5 días" },
+                    { nombre: "Lucía Huerta", texto: "Aprendí a usar redes sociales de forma segura y ahora tengo emprendimiento digital.", avance: "Instagram para negocio + tips seguridad", fecha: "ayer" }
+                ];
+                guardarComentariosEnStorage();
+            }
+        }
+        renderizarComentarios();
+    }
+
+    function renderizarComentarios() {
+        if(!listaDiv) return;
+        listaDiv.innerHTML = '';
+        comentariosArray.forEach(com => {
+            const card = document.createElement('div');
+            card.className = 'comentario-card';
+            card.innerHTML = `
+                <div class="avatar"><i class="fas fa-user-astronaut"></i></div>
+                <div class="contenido-comentario">
+                    <span class="nombre-user">${escapeHtml(com.nombre)}</span><span class="fecha">${com.fecha || 'Recién'}</span>
+                    <div class="texto-comentario">${escapeHtml(com.texto)}</div>
+                    <div class="avance-badge"><i class="fas fa-chalkboard"></i> Avance: ${escapeHtml(com.avance)}</div>
+                </div>
+            `;
+            listaDiv.appendChild(card);
+        });
+    }
+
+    function escapeHtml(str) {
+        if(!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if(m === '&') return '&amp;';
+            if(m === '<') return '&lt;';
+            if(m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    formComentario.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const nombre = document.getElementById('nombreComentario').value.trim();
+        const avance = document.getElementById('avanceInput').value.trim();
+        const mensaje = document.getElementById('mensajeComentario').value.trim();
+        if(!nombre || !mensaje) {
+            feedbackCom.innerHTML = '<span style="color:#C7362B;">⚠️ Por favor escribe tu nombre y comentario.</span>';
+            return;
+        }
+        const nivelSelect = document.getElementById('nivelAvanceSelect');
+        const nivelTexto = nivelSelect.options[nivelSelect.selectedIndex]?.text || "Aprendiz";
+        const avanceFinal = avance ? `${avance} (${nivelTexto})` : `${nivelTexto}`;
+        const nuevoComentario = {
+            nombre: nombre,
+            texto: mensaje,
+            avance: avanceFinal,
+            fecha: new Date().toLocaleDateString()
+        };
+        comentariosArray.unshift(nuevoComentario);
+        guardarComentariosEnStorage();
+        renderizarComentarios();
+        formComentario.reset();
+        feedbackCom.innerHTML = '<span style="color:#2E7D32;">✅ ¡Comentario y avance publicado! Inspiras a la comunidad.</span>';
+        setTimeout(() => { feedbackCom.innerHTML = ''; }, 4000);
+    });
+
+    // 2. Inscripción al curso (simulación)
+    const formCurso = document.getElementById('registroCurso');
+    const feedbackCurso = document.getElementById('formFeedbackCurso');
+    formCurso.addEventListener('submit', function(ev) {
+        ev.preventDefault();
+        const nombreReg = document.getElementById('regNombre').value.trim();
+        const emailReg = document.getElementById('regEmail').value.trim();
+        if(!nombreReg || !emailReg || !emailReg.includes('@')) {
+            feedbackCurso.innerHTML = '<span style="color:#C7362B;">❌ Completa bien nombre y correo.</span>';
+            return;
+        }
+        feedbackCurso.innerHTML = '<span style="color:#2E7D32;"><i class="fas fa-check-circle"></i> ¡Gracias ' + escapeHtml(nombreReg) + '! Te has inscrito correctamente. Pronto recibirás información al correo. 📧</span>';
+        formCurso.reset();
+        setTimeout(() => feedbackCurso.innerHTML = '', 5000);
+    });
+
+    // smooth scroll y efectos
+    document.querySelectorAll('.nav-links a, .btn-group a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const hash = this.getAttribute('href');
+            if(hash && hash.startsWith('#')) {
+                e.preventDefault();
+                const target = document.querySelector(hash);
+                if(target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // inicializar comentarios
+    cargarComentariosStorage();
+</script>
 </body>
-
 </html>
